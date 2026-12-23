@@ -10,8 +10,15 @@ import CreditUsageChart from "./_components/CreditUsageChart";
 
 function BillingPage() {
   return (
-    <div className="mx-auto p-4 space-y-8">
-      <h1 className="text-3xl font-bold">Billing</h1>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">
+          Billing
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Monitor your available credits and monthly consumption
+        </p>
+      </div>
       <Suspense fallback={<Skeleton className="h-[166px] w-full" />}>
         <BalanceCard />
       </Suspense>

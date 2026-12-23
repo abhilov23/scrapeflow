@@ -17,29 +17,35 @@ function DesktopSidebar() {
   //   ) || routes[0];
 
   return (
-    <div className="hidden relative md:block min-w-[280px] max-w-[280px] h-screen overflow-hidden w-full bg-primary/5 dark:bg-secondary/30 dark:text-foreground text-muted-foreground border-r-2 border-separate">
-      <div className="flex items-center justify-center gap-2 border-b-[1px] border-separate p-4">
-        <Logo />
+    <aside className="relative hidden h-screen w-[260px] min-w-[260px] max-w-[260px] flex-col overflow-hidden border-r bg-primary/[0.03] text-muted-foreground dark:bg-secondary/20 md:flex">
+      <div className="flex h-[60px] items-center justify-center border-b px-4">
+        <Logo fontSize="text-xl" iconSize={18} />
       </div>
-      <div className="p-2">
+      <div className="px-3 pb-2 pt-4">
+        <p className="mb-1.5 px-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          Credits Balance
+        </p>
         <UserAvailableCreditsBadge />
       </div>
-      <div className="flex flex-col p-2">
-        {routes.map((route) => (
-          <Link
-            key={route.href}
-            href={route.href}
-            className={buttonVariants({
-              variant:
-                pathname === route.href ? "sidebarActiveitem" : "sidebarItem",
-            })}
-          >
-            <route.icon size={20} />
-            {route.label}
-          </Link>
-        ))}
-      </div>
-    </div>
+      <nav className="flex flex-1 flex-col gap-1 p-3">
+        {routes.map((route) => {
+          const isActive =
+            pathname === route.href || pathname.startsWith(`${route.href}/`);
+          return (
+            <Link
+              key={route.href}
+              href={route.href}
+              className={buttonVariants({
+                variant: isActive ? "sidebarActiveitem" : "sidebarItem",
+              })}
+            >
+              <route.icon size={18} />
+              {route.label}
+            </Link>
+          );
+        })}
+      </nav>
+    </aside>
   );
 }
 

@@ -12,23 +12,42 @@ import MobileSidebar from "./MobileSidebar";
 
 function BreadcrumbHeader() {
   const pathname = usePathname();
-  const paths = pathname === "/" ? [""] : pathname?.split("/");
+  const segments = pathname?.split("/").filter(Boolean) ?? [];
 
   return (
-    <div className="flex items-center flex-start">
+    <div className="flex items-center gap-2">
       <MobileSidebar />
       <Breadcrumb>
         <BreadcrumbList>
-          {paths.map((path, index) => (
-            <Fragment key={path}>
-              <BreadcrumbItem>
-                <BreadcrumbLink className="capitalize" href={`/${path}`}>
-                  {path === "" ? "Home" : path}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              {index !== paths.length - 1 && <BreadcrumbSeparator />}
-            </Fragment>
-          ))}
+          {segments.length === 0 ? (
+            <BreadcrumbItem>
+              <BreadcrumbLink className="capitalize" href="/home">
+                Home
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+          ) : (
+            segments.map((segment, index) => {
+              const href = `/${segments.slice(0, index + 1).join("/")}`;
+              const isLast = index === segments.length - 1;
+              return (
+                <Fragment key={href}>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink
+                      className={
+                        isLast
+                          ? "capitalize font-medium text-foreground"
+                          : "capitalize"
+                      }
+                      href={href}
+                    >
+                      {segment}
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  {!isLast && <BreadcrumbSeparator />}
+                </Fragment>
+              );
+            })
+          )}
         </BreadcrumbList>
       </Breadcrumb>
     </div>

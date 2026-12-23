@@ -5,16 +5,20 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { LockKeyholeIcon, ShieldIcon, ShieldOffIcon } from "lucide-react";
 import { Suspense } from "react";
 import CreateCredentialDialog from "./_components/CreateCredentialDialog";
-import { formatDistance, formatDistanceToNow } from "date-fns";
+import { formatDistanceToNow } from "date-fns";
 import DeleteCredentialDialog from "./_components/DeleteCredentialDialog";
 
 function CredentialsPage() {
   return (
     <div className="flex flex-1 flex-col h-full">
-      <div className="flex justify-between">
-        <div className="flex flex-col">
-          <h1 className="text-3xl font-bold">Credentials</h1>
-          <p className="text-muted-foreground">Manage your credentials</p>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-0.5">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
+            Credentials
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Securely store encrypted API keys for your workflows
+          </p>
         </div>
         <CreateCredentialDialog />
       </div>
@@ -41,7 +45,7 @@ async function UserCredentials() {
   const credentials = await getUserCredentials();
 
   if (!credentials) {
-    return <div>Something went worng</div>;
+    return <div>Something went wrong</div>;
   }
   if (credentials.length === 0) {
     return (
@@ -70,7 +74,10 @@ async function UserCredentials() {
         });
 
         return (
-          <Card key={credential.id} className="w-full p-4 flex justify-between">
+          <Card
+            key={credential.id}
+            className="flex w-full items-center justify-between p-4 transition-colors hover:border-primary/40"
+          >
             <div className="flex gap-2 items-center">
               <div className="rounded-full bg-primary/10 w-8 h-8 flex items-center justify-center">
                 <LockKeyholeIcon className="stroke-primary" size={18} />

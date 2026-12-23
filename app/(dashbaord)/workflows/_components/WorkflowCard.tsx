@@ -37,12 +37,12 @@ const statusColor = {
 function WorkflowCard({ workflow }: { workflow: Workflow }) {
   const isDraft = workflow.status === WorkflowStatus.DRAFT;
   return (
-    <Card className="border border-separate shadow-sm rounded-lg overflow-hidden hover:shadow-md dark:shadow-primary/30 group/card">
-      <CardContent className="p-4 flex items-center justify-between h-[100px]">
-        <div className="flex items-center justify-end space-x-3">
+    <Card className="group/card overflow-hidden rounded-xl border shadow-sm transition-all hover:border-primary/40 hover:shadow-md dark:shadow-primary/10">
+      <CardContent className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 items-center gap-3">
           <div
             className={cn(
-              "w-10 h-10 rounded-full flex items-center justify-center",
+              "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
               statusColor[workflow.status as WorkflowStatus]
             )}
           >
@@ -52,15 +52,18 @@ function WorkflowCard({ workflow }: { workflow: Workflow }) {
               <PlayIcon className="h-5 w-5 stroke-white" />
             )}
           </div>
-          <div>
-            <h3 className="text-base font-bold text-muted-foreground flex items-center">
+          <div className="min-w-0">
+            <h3 className="flex flex-wrap items-center gap-1.5 text-base font-semibold text-foreground">
               <TooltipWrapper content={workflow.description!}>
-                <Link href={`/workflow/editor/${workflow.id}`}>
+                <Link
+                  href={`/workflow/editor/${workflow.id}`}
+                  className="truncate transition-colors hover:text-primary"
+                >
                   {workflow.name}
                 </Link>
               </TooltipWrapper>
               {isDraft && (
-                <span className="ml-2 px-2 py-0.5 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">
+                <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-xs font-medium text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300">
                   Draft
                 </span>
               )}
@@ -78,16 +81,16 @@ function WorkflowCard({ workflow }: { workflow: Workflow }) {
             />
           </div>
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="flex shrink-0 items-center gap-2">
           {!isDraft && <RunButton workflowId={workflow.id} />}
           <Link
             href={`/workflow/editor/${workflow.id}`}
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "flex items-center p-4"
+              "flex items-center gap-1.5 px-3"
             )}
           >
-            <ShuffleIcon size={16} />
+            <ShuffleIcon size={15} />
             Edit
           </Link>
           <WorkflowActions
@@ -154,12 +157,12 @@ function LastRunDetails({ workflow }: { workflow: Workflow }) {
     nextRunAt && formatInTimeZone(nextRunAt, "UTC", "HH:mm");
 
   return (
-    <div className="bg-primary/5 px-4 py-1 flex justify-between items-center text-muted-foreground">
-      <div className="flex items-center text-sm gap-2">
-        {lastRunAt && (
+    <div className="border-t bg-primary/[0.04] px-4 py-2 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+        {lastRunAt ? (
           <Link
             href={`/workflow/runs/${workflow.id}/${lastRunId}`}
-            className="flex items-center text-sm gap-2 group"
+            className="group flex items-center gap-2 transition-colors hover:text-foreground"
           >
             <span>Last run:</span>
             <ExecutionStatusIndicator
@@ -171,17 +174,18 @@ function LastRunDetails({ workflow }: { workflow: Workflow }) {
             <span>{formattedStartedAt}</span>
             <ChevronRightIcon
               size={14}
-              className="-translate-x-[2px] group-hover:translate-x-0 transition"
+              className="-translate-x-[2px] transition group-hover:translate-x-0"
             />
           </Link>
+        ) : (
+          <p>No runs yet</p>
         )}
-        {!lastRunAt && <p>No runs yet</p>}
         {nextRunAt && (
-          <div className="flex items-center text-sm gap-2">
+          <div className="flex items-center gap-1.5">
             <ClockIcon size={12} />
-            <span>Next run at:</span>
-            <span>{nextSchedule}</span>
-            <span className="text-sm">({nextScheduleUtc} UTC)</span>
+            <span>Next run:</span>
+            <span className="font-medium text-foreground/80">{nextSchedule}</span>
+            <span>({nextScheduleUtc} UTC)</span>
           </div>
         )}
       </div>

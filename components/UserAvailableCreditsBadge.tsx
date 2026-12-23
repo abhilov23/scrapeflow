@@ -20,20 +20,23 @@ function UserAvailableCreditsBadge() {
     <Link
       href={"/billing"}
       className={cn(
-        "w-full space-x-2 items-center",
+        "w-full justify-between px-3 font-medium transition-colors hover:border-primary/40",
         buttonVariants({
           variant: "outline",
         })
       )}
     >
-      <Coins size={20} className="text-primary" />
-      <span className="font-semibold capitalize">
-        {query.isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
-        {!query.isLoading && query.data && (
-          <ReactCountUpWrapper value={query.data} />
-        )}
-        {!query.isLoading && query.data === undefined && "-"}
+      <span className="flex items-center gap-2">
+        <Coins size={16} className="text-primary" />
+        <span className="text-sm font-semibold tabular-nums text-foreground">
+          {query.isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
+          {!query.isLoading && query.data !== undefined && query.data >= 0 && (
+            <ReactCountUpWrapper value={query.data} />
+          )}
+          {!query.isLoading && (query.data === undefined || query.data < 0) && "-"}
+        </span>
       </span>
+      <span className="text-xs text-muted-foreground">credits</span>
     </Link>
   );
 }

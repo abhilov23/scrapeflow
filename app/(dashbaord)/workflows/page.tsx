@@ -6,10 +6,14 @@ import CreateWorkflowDialog from "./_components/CreateWorkflowDialog";
 function page() {
   return (
     <div className="flex flex-1 flex-col h-full">
-      <div className="flex justify-between">
-        <div className="flex flex-col">
-          <h1 className="text-3xl font-bold">Workflows</h1>
-          <p className="text-muted-foreground">Manage your workflows</p>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-0.5">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
+            Workflows
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Build, schedule, and manage your scraping workflows
+          </p>
         </div>
         <CreateWorkflowDialog />
       </div>

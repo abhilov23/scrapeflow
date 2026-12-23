@@ -28,13 +28,20 @@ function Homepage({
 
   return (
     <div className="flex flex-1 flex-col h-full">
-      <div className="flex justify-between">
-        <h1 className="text-3xl text-bold">Home</h1>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
+            Home
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Overview of workflow executions, phases, and credit usage
+          </p>
+        </div>
         <Suspense fallback={<Skeleton className="w-[180px] h-[40px]" />}>
           <PeriodSelectorWrapper selectedPeriod={period} />
         </Suspense>
       </div>
-      <div className="h-full py-6 flex flex-col gap-5">
+      <div className="h-full py-6 flex flex-col gap-6">
         <Suspense fallback={<StatsCardSkeleton />}>
           <StatsCards selectedPeriod={period} />
         </Suspense>{" "}
@@ -76,7 +83,7 @@ async function StatsCards({ selectedPeriod }: { selectedPeriod: Period }) {
         icon={WaypointsIcon}
       />
       <StatsCard
-        title="Credis Consumed"
+        title="Credits Consumed"
         value={data.creditsConsumed}
         icon={CoinsIcon}
       />
