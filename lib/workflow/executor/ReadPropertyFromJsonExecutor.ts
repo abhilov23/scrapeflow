@@ -1,5 +1,5 @@
 import { ExecutionEnviornment } from "@/lib/types";
-import { ReadPropertyFromJsonTask } from "../task/ReadPropertyFromJson";
+import { ReadPropertyFromJsonTask } from "../task/ReadPropertyFromJSON";
 
 export async function ReadPropertyFromJsonExecutor(
   enviornment: ExecutionEnviornment<typeof ReadPropertyFromJsonTask>

@@ -28,11 +28,14 @@ export default function HomeLandingPage() {
 
         <div className="flex flex-col md:flex-row space-y-4 md:space-y-0 space-x-0 md:space-x-4">
           <Button
+            asChild
             className="w-40 h-10 rounded-xl text-sm border-primary text-primary hover:text-white hover:bg-primary"
             variant={"outline"}
           >
-            <Link href={"/sign-in"}>Get Started</Link>
-            <ChevronRightIcon className="h-4 w-4" />
+            <Link href={"/sign-in"}>
+              Get Started
+              <ChevronRightIcon className="h-4 w-4" />
+            </Link>
           </Button>
         </div>
         <p className="text-sm text-primary">

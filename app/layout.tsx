@@ -7,11 +7,16 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const appUrl =
+  process.env.APP_URL ||
+  process.env.NEXT_PUBLIC_APP_URL ||
+  "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Flow srape",
+  title: "FlowScrape",
   description: "Build your own flow and scrape data with ease",
   openGraph: {
-    images: `${process.env.APP_URL}/og-image.png`,
+    images: `${appUrl}/og-image.png`,
   },
 };
 
@@ -33,8 +38,8 @@ export default function RootLayout({
       <html lang="en" suppressHydrationWarning>
         <body className={inter.className}>
           <AppProviders>{children}</AppProviders>
+          <Toaster richColors />
         </body>
-        <Toaster richColors />
       </html>
     </ClerkProvider>
   );

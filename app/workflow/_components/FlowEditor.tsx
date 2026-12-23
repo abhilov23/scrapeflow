@@ -16,10 +16,10 @@ import {
 import React, { useCallback, useEffect } from "react";
 import "@xyflow/react/dist/style.css";
 import { AppNode, TaskType } from "@/lib/types";
-import { createFlowNode } from "@/lib/workflow/CreateFlowNode";
+import { createFlowNode } from "@/lib/workflow/createFlowNode";
 import NodeComponent from "./nodes/NodeComponent";
 import DeletableEdge from "./edges/DeletableEdge";
-import { TaskRegistry } from "@/lib/workflow/task/Registry";
+import { TaskRegistry } from "@/lib/workflow/task/registry";
 
 const nodeTypes = {
   FlowScrapeNode: NodeComponent,

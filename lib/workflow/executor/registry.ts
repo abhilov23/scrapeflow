@@ -5,10 +5,10 @@ import { ExtractTextFromElement } from "./ExtractTextFromElementExecutor";
 import { FillInputExecutor } from "./FillInputExecutor";
 import { ClickElementExecutor } from "./ClickElementExecutor";
 import { WaitForElementExecutor } from "./WaitForElementExecutor";
-import { DeviverViaWebHookExecutor } from "./DeliverViaWebHookExecutor";
-import { ExtractDataWithAiExecutor } from "./ExtractDataWithAiExecutor";
+import { DeviverViaWebHookExecutor } from "./DeliverViaWebhookExecutor";
+import { ExtractDataWithAiExecutor } from "./ExtractDataWithAIExecutor";
 import { ReadPropertyFromJsonExecutor } from "./ReadPropertyFromJsonExecutor";
-import { AddPropertyToJsonExecutor } from "./AddPropertyToJsonExecutor ";
+import { AddPropertyToJsonExecutor } from "./AddPropertyToJsonExecutor";
 import { NavigateUrlExecutor } from "./NavigateUrlExecutor";
 import { ScrollToElementExecutor } from "./ScrollToElementExecutor";
 

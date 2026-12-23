@@ -1,5 +1,5 @@
 import { ExecutionEnviornment } from "@/lib/types";
-import { ExtractDataWithAiTask } from "../task/ExtractDataWithAi";
+import { ExtractDataWithAiTask } from "../task/ExtractDataWithAI";
 import prisma from "@/lib/prisma";
 import { symmetricDecrypt } from "@/lib/credential";
 import OpenAi from "openai";
