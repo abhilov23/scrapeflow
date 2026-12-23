@@ -13,7 +13,7 @@ const appUrl =
   "http://localhost:3000";
 
 export const metadata: Metadata = {
-  title: "FlowScrape",
+  title: "ScrapeFlow",
   description: "Build your own flow and scrape data with ease",
   openGraph: {
     images: `${appUrl}/og-image.png`,

@@ -1,8 +1,8 @@
-<img width="2800" height="560" alt="FlowScrape hero banner" src="https://github.com/user-attachments/assets/4472b7eb-2534-4bbf-92b9-bb2ed5c124d9" />
+<img width="2800" height="560" alt="ScrapeFlow hero banner" src="https://github.com/user-attachments/assets/4472b7eb-2534-4bbf-92b9-bb2ed5c124d9" />
 
 <div align="center">
 
-# FlowScrape (ScrapeFlow)
+# ScrapeFlow
 
 **Visual, no-code / low-code web scraping workflow builder.**
 Chain headless browser actions, CSS selectors, AI-powered JSON extraction, scheduled cron runs, and webhook delivery on one interactive canvas.
@@ -23,19 +23,19 @@ Chain headless browser actions, CSS selectors, AI-powered JSON extraction, sched
 ## Screenshots
 
 ### Landing Page
-![FlowScrape Landing Page](docs/screenshots/landing.jpg)
+![ScrapeFlow Landing Page](docs/screenshots/landing.jpg)
 
 ### Home Dashboard & Analytics
-![FlowScrape Home Dashboard](docs/screenshots/dashboard-home.png)
+![ScrapeFlow Home Dashboard](docs/screenshots/dashboard-home.png)
 
 ### Workflows
-![FlowScrape Workflows Page](docs/screenshots/workflows.png)
+![ScrapeFlow Workflows Page](docs/screenshots/workflows.png)
 
 ### Encrypted Credentials
-![FlowScrape Credentials Page](docs/screenshots/credentials.png)
+![ScrapeFlow Credentials Page](docs/screenshots/credentials.png)
 
 ### Billing & Credit Usage
-![FlowScrape Billing Page](docs/screenshots/billing.png)
+![ScrapeFlow Billing Page](docs/screenshots/billing.png)
 
 ---
 

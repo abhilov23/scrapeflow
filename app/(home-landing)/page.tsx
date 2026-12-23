@@ -256,7 +256,7 @@ export default function HomeLandingPage() {
             </Link>
           </div>
           <p className="text-xs text-neutral-500">
-            © {new Date().getFullYear()} FlowScrape
+            © {new Date().getFullYear()} ScrapeFlow
           </p>
         </div>
       </footer>
